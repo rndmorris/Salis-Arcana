@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -43,23 +45,25 @@ abstract class MixinResearchManager_NeverImpossibleResearch {
     private static void salisarcana$generateBlanks(String key, World world, int blanks,
         HashMap<String, ResearchManager.HexEntry> hexEntries, HashMap<String, HexUtils.Hex> hexes) {
 
-        var grid = hexes.keySet();
-        final var rootNodes = new ArrayList<HexUtils.Hex>(8);
-        final var removalCandidates = new ArrayList<String>(hexes.size());
+        Set<String> grid = hexes.keySet();
+        final List<HexUtils.Hex> rootNodes = new ArrayList<>(8);
+        final List<String> removalCandidates = new ArrayList<>(hexes.size());
 
-        for (final var stringHexEntry : hexes.entrySet()) {
-            final var hexKindEntry = hexEntries.get(stringHexEntry.getKey());
+        for (final var hexesEntry : hexes.entrySet()) {
+            final ResearchManager.HexEntry hexKindEntry = hexEntries.get(hexesEntry.getKey());
             if (hexKindEntry != null) {
                 if (hexKindEntry.type == 1) {
-                    rootNodes.add(stringHexEntry.getValue());
+                    rootNodes.add(hexesEntry.getValue());
                 } else if (hexKindEntry.type == 0) {
-                    removalCandidates.add(stringHexEntry.getKey());
+                    removalCandidates.add(hexesEntry.getKey());
                 }
             }
         }
 
-        // shuffle the hex list and pull from it to find hexes to remove.
-        // this helps prevent trying to repeatedly remove the same hex in situations where that hex is load bearing.
+        // shuffle the list of empty hexes and then pull from it to get candidate hexes to remove.
+        // if a hex is found to be necessary to the puzzle, it will always remain necessary under the current algorithm.
+        // removing from a shuffled list ensures that each candidate hex will be tried at most once.
+        // compared to random indexes, this method prevents the worst cases of repeatedly retrying necessary hexes.
         Collections.shuffle(removalCandidates, world.rand);
 
         // loop is limited in the worst case (cannot find suitable hexes to remove) by the fact that we only try each
@@ -76,17 +80,17 @@ abstract class MixinResearchManager_NeverImpossibleResearch {
                 return;
             }
 
-            final var toRemove = removalCandidates.remove(removalCandidates.size() - 1);
-            var newGrid = new HashSet<>(grid);
+            final String toRemove = removalCandidates.remove(removalCandidates.size() - 1);
+            final Set<String> newGrid = new HashSet<>(grid);
             newGrid.remove(toRemove);
-            // check if all root aspect nodes would still be connected after removing this candidate
-            // FIXME: this could potentially be upgraded to a true solver check, to ensure that the puzzle has a
-            // valid solution given the aspects and positions. Probably overkill.
+            // Check if all root aspect nodes would still be connected after removing this candidate.
+            // This could potentially be upgraded to a true solver check, to ensure that the puzzle has a
+            // valid solution given the aspects and positions, but that's probably overkill.
             if (HexHelper.allNodesConnected(newGrid, rootNodes)) {
                 grid = newGrid;
                 hexes.remove(toRemove);
                 hexEntries.remove(toRemove);
-                blanksRemaining -= 1;
+                blanksRemaining--;
             }
         }
     }
