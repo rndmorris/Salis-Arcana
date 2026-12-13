@@ -279,6 +279,10 @@ public enum Mixins implements IMixins {
         .applyIf(SalisConfig.bugfixes.hiddenResearchCheckInventory)
         .addCommonMixins("thaumcraft.common.lib.research.MixinResearchManager_SkipResearchInInventory")
         .addRequiredMod(TargetedMod.THAUMCRAFT)),
+    RESEARCH_NOTES_ALWAYS_POSSIBLE(new SalisBuilder()
+        .applyIf(SalisConfig.bugfixes.researchAlwaysSolvable)
+        .addCommonMixins("thaumcraft.common.lib.research.MixinResearchManager_NeverImpossibleResearch")
+        .addRequiredMod(TargetedMod.THAUMCRAFT)),
     PREVENT_DEAD_ITEM_CRUCIBLE_DUPE(new SalisBuilder()
         .applyIf(SalisConfig.bugfixes.crucibleDeadItemDupe)
         .addCommonMixins("thaumcraft.common.tiles.MixinTileCrucible_NoDupeDeadItems")

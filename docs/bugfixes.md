@@ -347,6 +347,12 @@ When right-clicking a Research Note made from Knowledge Fragments, will use a ra
 
 When right-clicking a Research Note made from Knowledge Fragments, will not generate a research note you already have in your inventory.
 
+## Prevent Impossible Research Notes
+
+**Config option:** `researchAlwaysSolvable`
+
+Ensures that research notes never generate a puzzle that has aspects that are completely disconnected.
+
 ## Prevent Crucible Dead-Item Duplication Glitch
 
 **Config option:** `crucibleDeadItemDupe`
