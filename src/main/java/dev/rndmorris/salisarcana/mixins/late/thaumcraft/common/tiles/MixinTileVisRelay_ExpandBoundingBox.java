@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import dev.rndmorris.salisarcana.config.SalisConfig;
 import thaumcraft.common.tiles.TileVisRelay;
 
-@Mixin(value = TileVisRelay.class, remap = false)
+@Mixin(TileVisRelay.class)
 abstract class MixinTileVisRelay_ExpandBoundingBox extends TileEntity {
 
     @Unique
