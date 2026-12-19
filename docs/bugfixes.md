@@ -453,3 +453,9 @@ Prevent entropy-upgraded Traveling Trunks from absorbing dead items which may ha
 **Config option:** `arcaneBoreAcceptsUnbreakablePickaxes`
 
 Allows the Arcane Bore to use unbreakable pickaxes, such as Thaumic Tinkerer's Ichorium Pickaxe.
+
+## Fix Golemancer's Bell Client-Side NBT Desync
+
+**Config option:** `fixGolemBellClientDesync`
+
+Prevent the Golemancer's Bell from clearing its client-side NBT tags when right-clicking a golem, fixing selection overlays disappearing on repeated right-clicks of the same golem.

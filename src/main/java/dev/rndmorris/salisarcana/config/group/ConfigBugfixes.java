@@ -413,6 +413,11 @@ public class ConfigBugfixes extends ConfigGroup {
         "arcaneBoreAcceptsUnbreakablePickaxes",
         "Allows the Arcane Bore to use unbreakable pickaxes, such as Thaumic Tinkerer's Ichorium Pickaxe.");
 
+    public final ToggleSetting fixGolemBellClientDesync = new ToggleSetting(
+        this,
+        "fixGolemBellClientDesync",
+        "Prevent the Golemancer's Bell from clearing its client-side NBT tags when right-clicking a golem, fixing selection overlays disappearing on repeated right-clicks of the same golem.");
+
     @Nonnull
     @Override
     public String getGroupName() {

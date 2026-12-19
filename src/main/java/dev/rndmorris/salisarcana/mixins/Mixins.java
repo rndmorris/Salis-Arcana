@@ -388,6 +388,10 @@ public enum Mixins implements IMixins {
         .addCommonMixins("thaumcraft.common.tiles.MixinTileArcaneBore_UnbreakablePickaxes")
         .addClientMixins("thaumcraft.client.gui.MixinGuiArcaneBore_UnbreakablePickaxes")
         .addRequiredMod(TargetedMod.THAUMCRAFT)),
+    FIX_GOLEM_BELL_CLIENT_DESYNC(new SalisBuilder()
+        .applyIf(SalisConfig.bugfixes.fixGolemBellClientDesync)
+        .addCommonMixins("thaumcraft.common.entities.golems.MixinItemGolemBell_PreserveClientTags")
+        .addRequiredMod(TargetedMod.THAUMCRAFT)),
 
     // Features
     EXTENDED_BAUBLES_SUPPORT(new SalisBuilder()
