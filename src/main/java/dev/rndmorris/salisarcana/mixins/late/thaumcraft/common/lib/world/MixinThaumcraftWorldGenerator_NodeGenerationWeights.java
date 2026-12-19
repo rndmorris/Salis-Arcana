@@ -34,7 +34,8 @@ abstract class MixinThaumcraftWorldGenerator_NodeGenerationWeights {
         method = "createRandomNodeAt",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/World;getBiomeGenForCoords(II)Lnet/minecraft/world/biome/BiomeGenBase;"))
+            target = "Lnet/minecraft/world/World;getBiomeGenForCoords(II)Lnet/minecraft/world/biome/BiomeGenBase;",
+            remap = true))
     private static void mixinCreateRandomNodeAt(World world, int x, int y, int z, Random random, boolean silverwood,
         boolean eerie, boolean small, CallbackInfo ci, @Local LocalRef<NodeType> type,
         @Local LocalRef<NodeModifier> modifier) {

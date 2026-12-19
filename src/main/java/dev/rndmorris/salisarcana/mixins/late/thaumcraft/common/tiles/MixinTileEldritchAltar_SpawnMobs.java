@@ -23,7 +23,8 @@ abstract class MixinTileEldritchAltar_SpawnMobs extends TileThaumcraft {
         method = { "spawnGuards", "spawnGuardian" },
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/util/MathHelper;getRandomIntegerInRange(Ljava/util/Random;II)I"))
+            target = "Lnet/minecraft/util/MathHelper;getRandomIntegerInRange(Ljava/util/Random;II)I",
+            remap = true))
     private int preventRandCalls(Random random, int min, int max, Operation<Integer> original) {
         return 0;
     }
@@ -32,7 +33,8 @@ abstract class MixinTileEldritchAltar_SpawnMobs extends TileThaumcraft {
         method = { "spawnGuards", "spawnGuardian" },
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/World;doesBlockHaveSolidTopSurface(Lnet/minecraft/world/IBlockAccess;III)Z"))
+            target = "Lnet/minecraft/world/World;doesBlockHaveSolidTopSurface(Lnet/minecraft/world/IBlockAccess;III)Z",
+            remap = true))
     @SuppressWarnings("ParameterCanBeLocal")
     private boolean pickAndCheckCoords(IBlockAccess worldIn, int x, int y, int z, Operation<Boolean> original,
         @Local(name = "i1") LocalIntRef xRef, @Local(name = "j1") LocalIntRef yRef,
