@@ -413,6 +413,11 @@ public class ConfigBugfixes extends ConfigGroup {
         "arcaneBoreAcceptsUnbreakablePickaxes",
         "Allows the Arcane Bore to use unbreakable pickaxes, such as Thaumic Tinkerer's Ichorium Pickaxe.");
 
+    public final ToggleSetting researchAlwaysSolvable = new ToggleSetting(
+        this,
+        "researchAlwaysSolvable",
+        "Ensures that Research Notes never generate a puzzle with disconnected aspects.");
+
     @Nonnull
     @Override
     public String getGroupName() {
