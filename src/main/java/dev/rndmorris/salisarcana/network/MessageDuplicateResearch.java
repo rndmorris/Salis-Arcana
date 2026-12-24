@@ -1,10 +1,9 @@
 package dev.rndmorris.salisarcana.network;
 
-import java.nio.charset.StandardCharsets;
-
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
+import cpw.mods.fml.common.network.ByteBufUtils;
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -29,17 +28,12 @@ public class MessageDuplicateResearch implements IMessage, IMessageHandler<Messa
 
     @Override
     public void fromBytes(ByteBuf buf) {
-        final int length = buf.readInt();
-        final byte[] bytes = new byte[length];
-        buf.readBytes(bytes);
-        this.key = new String(bytes, StandardCharsets.UTF_8);
+        this.key = ByteBufUtils.readUTF8String(buf);
     }
 
     @Override
     public void toBytes(ByteBuf buf) {
-        final byte[] bytes = this.key.getBytes(StandardCharsets.UTF_8);
-        buf.writeInt(bytes.length);
-        buf.writeBytes(bytes);
+        ByteBufUtils.writeUTF8String(buf, this.key);
     }
 
     @Override

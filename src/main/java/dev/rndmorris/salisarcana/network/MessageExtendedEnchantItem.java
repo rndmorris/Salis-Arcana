@@ -4,20 +4,21 @@ import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
 import io.netty.buffer.ByteBuf;
+import thaumcraft.common.container.ContainerFocalManipulator;
 
 public class MessageExtendedEnchantItem implements IMessage, IMessageHandler<MessageExtendedEnchantItem, IMessage> {
 
-    private short button;
+    private int button;
 
     public MessageExtendedEnchantItem() {}
 
-    public MessageExtendedEnchantItem(short button) {
+    public MessageExtendedEnchantItem(int button) {
         this.button = button;
     }
 
     @Override
     public void fromBytes(ByteBuf buf) {
-        this.button = buf.readShort();
+        this.button = buf.readUnsignedShort();
     }
 
     @Override
@@ -29,7 +30,8 @@ public class MessageExtendedEnchantItem implements IMessage, IMessageHandler<Mes
     public IMessage onMessage(MessageExtendedEnchantItem message, MessageContext ctx) {
         final var player = ctx.getServerHandler().playerEntity;
 
-        if (player.openContainer != null) {
+        // Let's not send potentially oversized IDs to containers that might not expect them.
+        if (player.openContainer instanceof ContainerFocalManipulator) {
             player.openContainer.enchantItem(player, message.button);
         }
 
