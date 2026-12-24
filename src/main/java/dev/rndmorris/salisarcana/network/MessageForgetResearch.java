@@ -1,6 +1,7 @@
 package dev.rndmorris.salisarcana.network;
 
-import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -14,7 +15,7 @@ import thaumcraft.common.Thaumcraft;
 
 public class MessageForgetResearch implements IMessage, IMessageHandler<MessageForgetResearch, IMessage> {
 
-    private List<String> researchKeys;
+    private Collection<String> researchKeys;
 
     public MessageForgetResearch() {}
 
@@ -24,7 +25,7 @@ public class MessageForgetResearch implements IMessage, IMessageHandler<MessageF
 
     @Override
     public void fromBytes(ByteBuf buf) {
-        this.researchKeys = new ArrayList<>();
+        this.researchKeys = new HashSet<>();
 
         while (buf.readableBytes() > 0) {
             this.researchKeys.add(ByteBufUtils.readUTF8String(buf));
