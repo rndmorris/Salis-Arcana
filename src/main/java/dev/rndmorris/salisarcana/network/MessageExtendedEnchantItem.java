@@ -18,12 +18,12 @@ public class MessageExtendedEnchantItem implements IMessage, IMessageHandler<Mes
 
     @Override
     public void fromBytes(ByteBuf buf) {
-        this.button = buf.readUnsignedShort();
+        this.button = buf.readInt();
     }
 
     @Override
     public void toBytes(ByteBuf buf) {
-        buf.writeShort(this.button);
+        buf.writeInt(this.button);
     }
 
     @Override
