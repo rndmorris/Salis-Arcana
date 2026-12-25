@@ -75,10 +75,8 @@ public class ForgetAspectCommand extends ArcanaCommandBase<ForgetAspectCommand.A
         int removedCount = 0;
         if (arguments.all) {
             NetworkHandler.instance.sendTo(new MessageForgetAspects(MessageForgetAspects.RESET_ACTION), player);
-            for (final var aspect : aspects.getAspects()) {
-                aspects.aspects.put(aspect, 1);
-                removedCount++;
-            }
+            aspects.aspects.replaceAll((k, v) -> 1);
+            removedCount = aspects.size();
         } else if (arguments.aspects != null && !arguments.aspects.isEmpty()) {
             NetworkHandler.instance
                 .sendTo(new MessageForgetAspects(arguments.aspects, MessageForgetAspects.RESET_ACTION), player);
@@ -93,7 +91,7 @@ public class ForgetAspectCommand extends ArcanaCommandBase<ForgetAspectCommand.A
     private int forgetAspects(AspectList aspects, Arguments arguments, EntityPlayerMP player) {
         int removedCount = 0;
         if (arguments.all) {
-            NetworkHandler.instance.sendTo(new MessageForgetAspects(MessageForgetAspects.FORGET_ACTION), player);
+            NetworkHandler.instance.sendTo(new MessageForgetAspects(MessageForgetAspects.FORGET_ACTION_ALL), player);
             removedCount = Math.max(
                 aspects.size() - Aspect.getPrimalAspects()
                     .size(),
