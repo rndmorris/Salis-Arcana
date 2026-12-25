@@ -18,11 +18,12 @@ import thaumcraft.common.lib.research.PlayerKnowledge;
 public class MessageForgetAspects implements IMessage, IMessageHandler<MessageForgetAspects, IMessage> {
 
     public static final byte RESET_ACTION = (byte) 0;
-    public static final byte FORGET_ACTION = (byte) 1;
+    public static final byte RESET_ACTION_ALL = (byte) 1;
+    public static final byte FORGET_ACTION = (byte) 2;
+    public static final byte FORGET_ACTION_ALL = (byte) 3;
 
-    Aspect[] aspectsToReset = null;
+    ArrayList<Aspect> aspectsToReset;
 
-    int aspectCount = 0; // number of aspects to reset. If zero, reset all aspects.
     byte action = 0;
 
     public MessageForgetAspects() {}
@@ -33,20 +34,20 @@ public class MessageForgetAspects implements IMessage, IMessageHandler<MessageFo
 
     public MessageForgetAspects(ArrayList<Aspect> aspects, byte action) {
         this.action = action;
-        aspectCount = aspects.size();
-        aspectsToReset = aspects.toArray(new Aspect[0]);
+        aspectsToReset = aspects;
     }
 
     @Override
     public void fromBytes(ByteBuf buf) {
         this.action = buf.readByte();
-        this.aspectCount = buf.readInt();
-        if (this.aspectCount > 0) {
-            this.aspectCount = buf.readInt();
-            this.aspectsToReset = new Aspect[this.aspectCount];
-            for (int i = 0; i < this.aspectCount; i++) {
-                String tag = ByteBufUtils.readUTF8String(buf);
-                this.aspectsToReset[i] = Aspect.getAspect(tag);
+
+        if (this.action == RESET_ACTION || this.action == FORGET_ACTION) {
+            this.aspectsToReset = new ArrayList<>();
+            while (buf.readableBytes() > 0) {
+                Aspect aspect = Aspect.getAspect(ByteBufUtils.readUTF8String(buf));
+                if (aspect != null) {
+                    this.aspectsToReset.add(aspect);
+                }
             }
         }
     }
@@ -54,9 +55,7 @@ public class MessageForgetAspects implements IMessage, IMessageHandler<MessageFo
     @Override
     public void toBytes(ByteBuf buf) {
         buf.writeByte(this.action);
-        buf.writeInt(this.aspectCount);
-        if (this.aspectCount > 0) {
-            buf.writeInt(this.aspectsToReset.length);
+        if (this.aspectsToReset != null) {
             for (Aspect aspect : this.aspectsToReset) {
                 ByteBufUtils.writeUTF8String(buf, aspect.getTag());
             }
@@ -68,24 +67,20 @@ public class MessageForgetAspects implements IMessage, IMessageHandler<MessageFo
         EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
         final PlayerKnowledge playerKnowledge = Thaumcraft.proxy.getPlayerKnowledge();
         final AspectList playerAspects = playerKnowledge.aspectsDiscovered.get(player.getCommandSenderName());
-        if (message.aspectCount == 0) { // reset all
-            if (message.action == FORGET_ACTION) {
-                playerAspects.aspects.clear();
-            } else {
-                for (final Aspect aspect : playerAspects.getAspects()) {
+
+        switch (message.action) {
+            case RESET_ACTION -> {
+                for (Aspect aspect : message.aspectsToReset) {
                     playerAspects.aspects.put(aspect, 1);
                 }
             }
-        } else {
-            if (message.action == FORGET_ACTION) {
+            case RESET_ACTION_ALL -> playerAspects.aspects.replaceAll((k, v) -> 1);
+            case FORGET_ACTION -> {
                 for (Aspect aspect : message.aspectsToReset) {
                     playerAspects.aspects.remove(aspect);
                 }
-            } else {
-                for (Aspect aspect : message.aspectsToReset) {
-                    playerAspects.aspects.put(aspect, 1);
-                }
             }
+            case FORGET_ACTION_ALL -> playerAspects.aspects.clear();
         }
         return null;
     }
