@@ -5,8 +5,6 @@ import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 
-import org.apache.commons.lang3.BitField;
-
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.MessageContext;
@@ -15,9 +13,9 @@ import thaumcraft.common.Thaumcraft;
 
 public class MessageForgetScannedCategory implements IMessage, IMessageHandler<MessageForgetScannedCategory, IMessage> {
 
-    private final BitField objectsMask = new BitField(0b0001);
-    private final BitField entitiesMask = new BitField(0b0010);
-    private final BitField nodesMask = new BitField(0b0100);
+    private static final int objectsMask = 0b0001;
+    private static final int entitiesMask = 0b0010;
+    private static final int nodesMask = 0b0100;
 
     private int categories = 0;
 
@@ -26,13 +24,13 @@ public class MessageForgetScannedCategory implements IMessage, IMessageHandler<M
     public MessageForgetScannedCategory(boolean objects, boolean entities, boolean nodes) {
         int categories = 0;
         if (objects) {
-            categories = objectsMask.set(categories);
+            categories |= objectsMask;
         }
         if (entities) {
-            categories = entitiesMask.set(categories);
+            categories |= entitiesMask;
         }
         if (nodes) {
-            categories = nodesMask.set(categories);
+            categories |= nodesMask;
         }
         this.categories = categories;
     }
@@ -57,13 +55,13 @@ public class MessageForgetScannedCategory implements IMessage, IMessageHandler<M
         final var knowledge = Thaumcraft.proxy.getPlayerKnowledge();
         final var playerName = Minecraft.getMinecraft().thePlayer.getCommandSenderName();
 
-        if (objectsMask.isSet(categories)) {
+        if ((objectsMask & categories) != 0) {
             clearScanMap(playerName, knowledge.objectsScanned);
         }
-        if (entitiesMask.isSet(categories)) {
+        if ((entitiesMask & categories) != 0) {
             clearScanMap(playerName, knowledge.entitiesScanned);
         }
-        if (nodesMask.isSet(categories)) {
+        if ((nodesMask & categories) != 0) {
             clearScanMap(playerName, knowledge.phenomenaScanned);
         }
 

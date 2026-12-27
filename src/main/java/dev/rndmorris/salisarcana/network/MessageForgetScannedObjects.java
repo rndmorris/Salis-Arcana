@@ -1,7 +1,7 @@
 package dev.rndmorris.salisarcana.network;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
 
 import net.minecraft.client.Minecraft;
 
@@ -13,19 +13,18 @@ import thaumcraft.common.Thaumcraft;
 
 public class MessageForgetScannedObjects implements IMessage, IMessageHandler<MessageForgetScannedObjects, IMessage> {
 
-    private HashSet<Integer> forgetHashes;
+    private Collection<Integer> forgetHashes;
 
     public MessageForgetScannedObjects() {}
 
     public MessageForgetScannedObjects(Collection<Integer> forgetHashes) {
-        this.forgetHashes = new HashSet<>(forgetHashes.size());
-        this.forgetHashes.addAll(forgetHashes);
+        this.forgetHashes = forgetHashes;
     }
 
     @Override
     public void fromBytes(ByteBuf buf) {
         final var size = buf.readInt();
-        forgetHashes = new HashSet<>(size);
+        forgetHashes = new ArrayList<>(size);
         for (var count = 0; count < size; ++count) {
             forgetHashes.add(buf.readInt());
         }
@@ -48,7 +47,7 @@ public class MessageForgetScannedObjects implements IMessage, IMessageHandler<Me
         final var playerName = Minecraft.getMinecraft().thePlayer.getCommandSenderName();
         final var objectsScanned = knowledge.objectsScanned.get(playerName);
 
-        if (objectsScanned == null || objectsScanned.size() == 0) {
+        if (objectsScanned == null || objectsScanned.isEmpty()) {
             return null;
         }
 
