@@ -7,10 +7,11 @@ import java.io.File;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
+import cpw.mods.fml.common.versioning.ArtifactVersion;
+import cpw.mods.fml.common.versioning.DefaultArtifactVersion;
 import net.minecraft.event.ClickEvent;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
@@ -68,9 +69,7 @@ public class Updater {
             reader.close();
             conn.disconnect();
 
-            versions.sort(
-                Comparator.comparing(VersionInfo::getVersionNumber)
-                    .reversed());
+            versions.sort(VersionInfo::compare);
             VersionInfo latestVersion = versions.get(0);
             if (!latestVersion.getVersionNumber()
                 .equals(Tags.VERSION)) {
@@ -106,7 +105,13 @@ class VersionInfo {
 
     // Getters and setters
     public String getVersionNumber() {
-        return version_number == null ? "0" : version_number;
+        return version_number == null ? "0.0.0" : version_number;
+    }
+
+    public int compare(VersionInfo version) {
+        ArtifactVersion thisVersion = new DefaultArtifactVersion(this.getVersionNumber());
+        ArtifactVersion otherVersion = new DefaultArtifactVersion(version.getVersionNumber());
+        return thisVersion.compareTo(otherVersion);
     }
 }
 
