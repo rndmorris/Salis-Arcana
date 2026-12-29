@@ -310,6 +310,12 @@ public class ConfigBugfixes extends ConfigGroup {
         "crucibleDeadItemDupe",
         "Prevent multiple Crucibles from melting/crafting the same item entity in the same tick.");
 
+    public final ToggleSetting incompleteCrucibleCraftDupe = new ToggleSetting(this, "incompleteCrucibleCraftDupe", """
+        Allow incomplete crafts within the Crucible where...
+         - the catalyst item has no aspects, and...
+         - there isn't enough essentia in the Crucible to consume the full stack of catalyst
+        ...to consume a part of the catalyst stack instead of producing items without consuming any catalyst.""");
+
     public final ToggleSetting golemVisorAffectDartLauncher = new ToggleSetting(
         this,
         "golemVisorAffectDartLauncher",
