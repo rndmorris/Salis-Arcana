@@ -1,15 +1,11 @@
 package dev.rndmorris.salisarcana.core.asm.transformers;
 
-import java.io.FileNotFoundException;
-import java.io.PrintWriter;
-
 import net.minecraft.entity.item.EntityItem;
 
 import org.spongepowered.asm.lib.ClassVisitor;
 import org.spongepowered.asm.lib.Label;
 import org.spongepowered.asm.lib.MethodVisitor;
 import org.spongepowered.asm.lib.Opcodes;
-import org.spongepowered.asm.lib.util.TraceClassVisitor;
 
 import dev.rndmorris.salisarcana.core.SalisArcanaCore;
 import dev.rndmorris.salisarcana.core.asm.ClassTransformer;
@@ -23,14 +19,7 @@ public class CrucibleSmeltBreakInjector implements ClassTransformer {
 
     @Override
     public ClassVisitor transform(ClassVisitor output) {
-        PrintWriter pw;
-        try {
-            pw = new PrintWriter("temp-log-tilecrucible.txt");
-        } catch (FileNotFoundException e) {
-            throw new RuntimeException(e);
-        }
-
-        return new TraceClassVisitor(new CVisitor(output), pw);
+        return new CVisitor(output);
     }
 
     private static class CVisitor extends ClassVisitor {
