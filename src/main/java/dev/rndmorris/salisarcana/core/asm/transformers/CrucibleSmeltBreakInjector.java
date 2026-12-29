@@ -14,6 +14,8 @@ import thaumcraft.common.tiles.TileCrucible;
 /**
  * Replaces the {@code return} within {@link TileCrucible#attemptSmelt(EntityItem)}'s processing loop with a
  * {@code break}, making sure that partial processing of a stack still takes effect.
+ * <p>
+ * FIXME: When the {@code @BreakLoop} mixin sugar is released, replace this with a mixin.
  */
 public class CrucibleSmeltBreakInjector implements ClassTransformer {
 
@@ -53,7 +55,8 @@ public class CrucibleSmeltBreakInjector implements ClassTransformer {
          * <pre>
          *     // within the loop
          *     1: INVOKEVIRTUAL net/minecraft/world/World.playSoundAtEntity(Lnet/minecraft/entity/Entity;Ljava/lang/String;FF)V
-         *     4: RETURN --> replace with GOTO "break"
+         *     // <-- insert "if (bubble || event) goto 'break'" here
+         *     4: RETURN
          *     // ...
          *     //    this.counter = -150L;
          *     5: LDC -150L
@@ -75,12 +78,15 @@ public class CrucibleSmeltBreakInjector implements ClassTransformer {
         @Override
         public void visitInsn(int opcode) {
             if (loopSeqNum == 1 && opcode == Opcodes.RETURN) {
-                super.visitJumpInsn(Opcodes.GOTO, breakLabel);
+                super.visitVarInsn(Opcodes.ILOAD, 2); // bubble
+                super.visitJumpInsn(Opcodes.IFNE, breakLabel);
+                super.visitVarInsn(Opcodes.ILOAD, 3); // event
+                super.visitJumpInsn(Opcodes.IFNE, breakLabel);
                 loopSeqNum = 4;
             } else {
-                super.visitInsn(opcode);
                 reset();
             }
+            super.visitInsn(opcode);
         }
 
         @Override
