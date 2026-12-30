@@ -41,7 +41,7 @@ public class InfusionPreview {
     private final RenderItem renderItem = new RenderItem();
 
     public InfusionPreview() {
-        if (Loader.isModLoaded("gregtech")) { // Save on unnecessary texture allocations
+        if (Loader.isModLoaded("gregtech_nh")) { // Save on unnecessary texture allocations
             checkmarkLocation = GTUITextures.OVERLAY_BUTTON_CHECKMARK.location;
             crossLocation = GTUITextures.OVERLAY_BUTTON_CROSS.location;
         } else {
