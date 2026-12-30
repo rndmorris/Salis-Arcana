@@ -287,6 +287,10 @@ public enum Mixins implements IMixins {
         .applyIf(SalisConfig.bugfixes.preventGolemDropDuplication)
         .addCommonMixins("thaumcraft.common.entities.golems.MixinItemGolemBell_PreventDeadInteractions")
         .addRequiredMod(TargetedMod.THAUMCRAFT)),
+    PREVENT_GOLEM_FLUID_TRANSMUTATION(new SalisBuilder()
+        .applyIf(SalisConfig.bugfixes.preventGolemFluidTransmutation)
+        .addCommonMixins("thaumcraft.common.entities.ai.fluid.MixinAILiquidGather_FluidTypeCheck")
+        .addRequiredMod(TargetedMod.THAUMCRAFT)),
 
     ELEMENTAL_PICK_SCAN_ZERO_ASPECTS(new SalisBuilder()
         .applyIf(SalisConfig.bugfixes.detectZeroAspectBlocks)

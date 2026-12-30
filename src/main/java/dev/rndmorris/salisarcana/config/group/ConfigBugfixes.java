@@ -320,6 +320,11 @@ public class ConfigBugfixes extends ConfigGroup {
         "preventGolemDropDuplication",
         "Prevent players from disassembling golems that have already been killed in order to duplicate their held item.");
 
+    public final ToggleSetting preventGolemFluidTransmutation = new ToggleSetting(
+        this,
+        "preventGolemFluidTransmutation",
+        "Prevent \"Golem Core: Decanting\" golems from transmuting fluids or overfilling their inventory when picking up fluids from multiple sources in the same tick.");
+
     public final ToggleSetting stableRunicMatrixAnimation = new ToggleSetting(
         this,
         "stableRunicMatrixAnimation",
