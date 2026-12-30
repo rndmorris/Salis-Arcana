@@ -41,7 +41,7 @@ public class InfusionPreview {
     private final RenderItem renderItem = new RenderItem();
 
     public InfusionPreview() {
-        if (Loader.isModLoaded("gregtech")) { // Save on unnecessary texture allocations
+        if (Loader.isModLoaded("gregtech") && checkGregtechCompat()) { // Save on unnecessary texture allocations
             checkmarkLocation = GTUITextures.OVERLAY_BUTTON_CHECKMARK.location;
             crossLocation = GTUITextures.OVERLAY_BUTTON_CROSS.location;
         } else {
@@ -375,5 +375,15 @@ public class InfusionPreview {
     private void endRender() {
         GL11.glPopMatrix();
         GL11.glEnable(GL11.GL_DEPTH_TEST);
+    }
+
+    private static boolean checkGregtechCompat() {
+        // GT5 and GT6 both share modid `gregtech`, but only GT5 has GTUITextures
+        try {
+            Class.forName("gregtech.api.gui.modularui.GTUITextures");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
     }
 }
