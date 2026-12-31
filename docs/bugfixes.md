@@ -353,6 +353,16 @@ When right-clicking a Research Note made from Knowledge Fragments, will not gene
 
 Prevent multiple Crucibles from melting/crafting the same item entity in the same tick.
 
+## Prevent Crucible Incomplete Craft Duplication Glitch
+
+**Config option:** `incompleteCrucibleCraftDupe`
+
+Allow incomplete crafts within the Crucible where...
+- the catalyst item has no aspects, and...
+- there isn't enough essentia in the Crucible to consume the full stack of catalyst
+
+...to consume a part of the catalyst stack instead of producing items without consuming any catalyst.
+
 ## Golem Visors affect Golem Dart Launchers
 
 **Config option:** `golemVisorAffectDartLauncher`

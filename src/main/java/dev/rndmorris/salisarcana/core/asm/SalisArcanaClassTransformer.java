@@ -8,6 +8,7 @@ import org.spongepowered.asm.lib.ClassReader;
 import org.spongepowered.asm.lib.ClassWriter;
 
 import dev.rndmorris.salisarcana.config.SalisConfig;
+import dev.rndmorris.salisarcana.core.asm.transformers.CrucibleSmeltBreakInjector;
 import dev.rndmorris.salisarcana.core.asm.transformers.MethodRemover;
 import dev.rndmorris.salisarcana.core.asm.transformers.ModCompatEditor;
 
@@ -52,6 +53,10 @@ public class SalisArcanaClassTransformer implements IClassTransformer {
                 "thaumcraft.common.blocks.BlockJar",
                 "thaumcraft.common.blocks.BlockEldritch",
                 "thaumcraft.common.blocks.BlockCustomOre");
+        }
+
+        if (SalisConfig.bugfixes.incompleteCrucibleCraftDupe.isEnabled()) {
+            addTransform(new CrucibleSmeltBreakInjector(), "thaumcraft.common.tiles.TileCrucible");
         }
     }
 
