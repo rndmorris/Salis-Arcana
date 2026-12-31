@@ -365,6 +365,12 @@ Golems equipped with Dart Launchers & Visors will be able to cause player kills 
 
 Prevent players from disassembling golems that have already been killed in order to duplicate their held item.
 
+## Prevent Golem Fluid Transmutation
+
+**Config option:** `preventGolemFluidTransmutation`
+
+Prevent "Golem Core: Decanting" golems from transmuting fluids or overfilling their inventory when picking up fluids from multiple sources in the same tick.
+
 ## Stable Research Altar Animation
 
 **Config option:** `stableRunicMatrixAnimation`
