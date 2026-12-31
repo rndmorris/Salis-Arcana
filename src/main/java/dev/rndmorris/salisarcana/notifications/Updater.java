@@ -7,12 +7,15 @@ import java.io.File;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
 import net.minecraft.event.ClickEvent;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
+
+import org.jetbrains.annotations.NotNull;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
@@ -69,7 +72,7 @@ public class Updater {
             reader.close();
             conn.disconnect();
 
-            versions.sort(VersionInfo::compare);
+            versions.sort(Comparator.reverseOrder());
             VersionInfo latestVersion = versions.get(0);
             if (!latestVersion.getVersionNumber()
                 .equals(Tags.VERSION)) {
@@ -83,7 +86,7 @@ public class Updater {
 }
 
 @SuppressWarnings("unused")
-class VersionInfo {
+class VersionInfo implements Comparable<VersionInfo> {
 
     private List<String> game_versions;
     private List<String> loaders;
@@ -108,9 +111,10 @@ class VersionInfo {
         return version_number == null ? "0.0.0" : version_number;
     }
 
-    public int compare(VersionInfo version) {
+    @Override
+    public int compareTo(@NotNull VersionInfo other) {
         ArtifactVersion thisVersion = new DefaultArtifactVersion(this.getVersionNumber());
-        ArtifactVersion otherVersion = new DefaultArtifactVersion(version.getVersionNumber());
+        ArtifactVersion otherVersion = new DefaultArtifactVersion(other.getVersionNumber());
         return thisVersion.compareTo(otherVersion);
     }
 }
