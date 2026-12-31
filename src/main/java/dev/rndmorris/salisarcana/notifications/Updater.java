@@ -15,11 +15,15 @@ import net.minecraft.event.ClickEvent;
 import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.IChatComponent;
 
+import org.jetbrains.annotations.NotNull;
+
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.common.versioning.ArtifactVersion;
+import cpw.mods.fml.common.versioning.DefaultArtifactVersion;
 import dev.rndmorris.salisarcana.Tags;
 import dev.rndmorris.salisarcana.config.SalisConfig;
 
@@ -68,9 +72,7 @@ public class Updater {
             reader.close();
             conn.disconnect();
 
-            versions.sort(
-                Comparator.comparing(VersionInfo::getVersionNumber)
-                    .reversed());
+            versions.sort(Comparator.reverseOrder());
             VersionInfo latestVersion = versions.get(0);
             if (!latestVersion.getVersionNumber()
                 .equals(Tags.VERSION)) {
@@ -84,7 +86,7 @@ public class Updater {
 }
 
 @SuppressWarnings("unused")
-class VersionInfo {
+class VersionInfo implements Comparable<VersionInfo> {
 
     private List<String> game_versions;
     private List<String> loaders;
@@ -106,7 +108,14 @@ class VersionInfo {
 
     // Getters and setters
     public String getVersionNumber() {
-        return version_number == null ? "0" : version_number;
+        return version_number == null ? "0.0.0" : version_number;
+    }
+
+    @Override
+    public int compareTo(@NotNull VersionInfo other) {
+        ArtifactVersion thisVersion = new DefaultArtifactVersion(this.getVersionNumber());
+        ArtifactVersion otherVersion = new DefaultArtifactVersion(other.getVersionNumber());
+        return thisVersion.compareTo(otherVersion);
     }
 }
 
