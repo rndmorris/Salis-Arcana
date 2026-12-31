@@ -2,9 +2,11 @@ package dev.rndmorris.salisarcana.mixins.late.thaumcraft.common.entities.ai.flui
 
 import net.minecraftforge.fluids.FluidStack;
 
+import org.spongepowered.asm.lib.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -36,6 +38,8 @@ import thaumcraft.common.entities.golems.GolemHelper;
  * There's a second, unrelated issue in that the "leftover space" counter ({@code camt}) within the method doesn't get
  * updated when a golem extracts a fluid, allowing the golem to overfill their storage far beyond the normal limits.
  * We fix that by resetting {@code camt} after every successful addition of fluid.
+ * <p>
+ * Finally, even once
  */
 @Mixin(value = AILiquidGather.class)
 abstract class MixinAILiquidGather_FluidTypeCheck {
@@ -66,5 +70,32 @@ abstract class MixinAILiquidGather_FluidTypeCheck {
         name = "camt")
     private int updateEmptySpaceCounter(int camt) {
         return this.theGolem.fluidCarried.amount;
+    }
+
+    @Inject(
+        method = "updateTask",
+        at = @At(
+            value = "FIELD",
+            target = "Lthaumcraft/common/entities/golems/EntityGolemBase;itemWatched:Lnet/minecraft/item/ItemStack;",
+            opcode = Opcodes.PUTFIELD,
+            shift = At.Shift.AFTER,
+            remap = false),
+        cancellable = true)
+    private void terminateLoopWhenFull(CallbackInfo ci) {
+        ci.cancel();
+    }
+
+    @Inject(
+        method = "updateTask",
+        at = @At(
+            value = "INVOKE",
+            target = "Lthaumcraft/common/entities/golems/GolemHelper;getMarkedBlocksAdjacentToGolem(Lnet/minecraft/world/World;Lthaumcraft/common/entities/golems/EntityGolemBase;B)Ljava/util/ArrayList;",
+            remap = false),
+        cancellable = true)
+    private void skipBlockSearchWhenAlmostFull(CallbackInfo ci) {
+        final FluidStack fluidCarried = this.theGolem.fluidCarried;
+        if (fluidCarried != null && fluidCarried.amount > this.theGolem.getFluidCarryLimit() - 1000) {
+            ci.cancel();
+        }
     }
 }
