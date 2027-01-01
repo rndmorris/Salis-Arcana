@@ -418,6 +418,11 @@ public class ConfigBugfixes extends ConfigGroup {
         "fixGolemBellClientDesync",
         "Prevent the Golemancer's Bell from clearing its client-side NBT tags when right-clicking a golem, fixing selection overlays disappearing on repeated right-clicks of the same golem.");
 
+    public final ToggleSetting fixZeroAspectItems = new ToggleSetting(
+        this,
+        "fixZeroAspectItems",
+        "Fix some items having zero of an aspect when scanned (such as redstone torches having 0 Machina).");
+
     @Nonnull
     @Override
     public String getGroupName() {
