@@ -392,6 +392,10 @@ public enum Mixins implements IMixins {
         .applyIf(SalisConfig.bugfixes.fixGolemBellClientDesync)
         .addCommonMixins("thaumcraft.common.entities.golems.MixinItemGolemBell_PreserveClientTags")
         .addRequiredMod(TargetedMod.THAUMCRAFT)),
+    FIX_REGISTER_COMPLEX_ASPECT(new SalisBuilder()
+        .applyIf(SalisConfig.bugfixes.fixZeroAspectItems)
+        .addCommonMixins("thaumcraft.api.MixinThaumcraftApi_FixZeroAspectItems")
+        .addRequiredMod(TargetedMod.THAUMCRAFT)),
 
     // Features
     EXTENDED_BAUBLES_SUPPORT(new SalisBuilder()

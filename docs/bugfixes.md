@@ -459,3 +459,9 @@ Allows the Arcane Bore to use unbreakable pickaxes, such as Thaumic Tinkerer's I
 **Config option:** `fixGolemBellClientDesync`
 
 Prevent the Golemancer's Bell from clearing its client-side NBT tags when right-clicking a golem, fixing selection overlays disappearing on repeated right-clicks of the same golem.
+
+## Fix Items With Zero of an Aspect
+
+**Config option:** `fixZeroAspectItems`
+
+Fix some items having zero of an aspect when scanned (such as redstone torches having 0 Machina).
